@@ -1,0 +1,35 @@
+def ask(question, answers):
+    print(question)
+    answer = input().lower()
+    while answer not in answers:
+        print("Vui long nhap lai cau tra loi:", answers)
+        answer = input().lower()
+    return answer
+
+def he_chuyen_gia():
+    suckhoe = ask("Bạn đang cảm thấy thế nào trong người (met it/khoe/rat met)", ["met it", "khoe", "rat met"])
+    if suckhoe == "rat met":
+        print("Bạn không nên đi chơi vào tối nay")
+        print("Lý do: bạn nên ưu tiên sức khỏe hơn việc ăn chơi tiệc tùng")
+        return
+
+    tamtrang = ask("Bạn đang có tâm trạng như thế nào? (stress/binh thuong/vui)", ["stress", "binh thuong", "vui"])
+    kiemtra = ask("Ngày mai bạn có bài kiểm tra không? (co/khong)", ["co", "khong"])
+    hocbai = ask("Bạn có chuẩn bị bài cho ngày mai chưa? (roi/chua)", ["roi", "chua"])
+
+    if tamtrang == "stress" and kiemtra == "co" and hocbai == "roi":
+        print("Bạn nên đi chơi với bạn để khuây khỏa tinh thần và mai làm bài kiểm tra tốt hơn")
+    elif tamtrang == "stress" and kiemtra == "co" and hocbai == "chua":
+        print("Bạn nên cân nhắc học bài sớm rồi đi chơi với bạn")
+    elif kiemtra == "co" and hocbai == "chua":
+        print("Bạn không nên đi chơi vì mai có bài kiểm tra và bạn chưa học bài")
+    elif kiemtra == "co" and hocbai == "roi" and suckhoe == "khoe":
+        print("Bạn có thể đi chơi tối nay")
+    elif kiemtra == "khong" and hocbai == "roi":
+        print("Bạn có thể đi chơi tối nay")
+    elif suckhoe == "met it":
+        print("Bạn nên cân nhắc việc ở nhà nghỉ ngơi")
+    else:
+        print("Bạn có thể cân nhắc việc đi chơi nhưng nên ưu tiên sức khỏe và trách nhiệm bản thân")
+
+def he_chuyen_gia()
